@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeting Notes AI</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Meeting Summarizer</h1>
+    </header>
+
+    <main class="main">
+      <!-- Idle State -->
+      <div id="state-idle" class="state active">
+        <button id="btn-start" class="btn btn-record">
+          <span class="icon">●</span>
+          Start Recording
+        </button>
+        <div class="history-link">
+          <a href="#" id="btn-history">View History</a>
+        </div>
+      </div>
+
+      <!-- Recording State -->
+      <div id="state-recording" class="state">
+        <div class="recording-indicator">
+          <span class="recording-dot">●</span>
+          <span class="recording-time" id="recording-time">00:00</span>
+        </div>
+        <p class="hint">Recording in progress...</p>
+        <button id="btn-stop" class="btn btn-stop">
+          <span class="icon">■</span>
+          Stop Recording
+        </button>
+      </div>
+
+      <!-- Processing State -->
+      <div id="state-processing" class="state">
+        <div class="spinner"></div>
+        <p id="processing-text">Transcribing...</p>
+      </div>
+
+      <!-- Summary Ready State -->
+      <div id="state-ready" class="state">
+        <div class="success-icon">✓</div>
+        <p class="success-text">Summary Ready</p>
+        <button id="btn-view" class="btn btn-view">View Summary</button>
+      </div>
+
+      <!-- Error State -->
+      <div id="state-error" class="state">
+        <div class="error-icon">!</div>
+        <p id="error-message" class="error-text">An error occurred</p>
+        <button id="btn-retry" class="btn btn-retry">Try Again</button>
+      </div>
+    </main>
+
+    <!-- Summary Panel (hidden by default) -->
+    <div id="summary-panel" class="summary-panel hidden">
+      <header class="summary-header">
+        <h2>Meeting Summary</h2>
+        <button id="btn-close-summary" class="btn-icon">×</button>
+      </header>
+      <div id="summary-content" class="summary-content">
+        <div class="summary-section">
+          <h3>Summary</h3>
+          <p id="summary-text"></p>
+        </div>
+        <div class="summary-section">
+          <h3>Action Items</h3>
+          <ul id="action-items"></ul>
+        </div>
+        <div class="summary-section">
+          <h3>Key Decisions</h3>
+          <ul id="key-decisions"></ul>
+        </div>
+      </div>
+      <div class="summary-actions">
+        <button id="btn-copy" class="btn btn-secondary">Copy</button>
+        <button id="btn-delete" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+
+    <!-- History Panel (hidden by default) -->
+    <div id="history-panel" class="history-panel hidden">
+      <header class="history-header">
+        <h2>History</h2>
+        <button id="btn-close-history" class="btn-icon">×</button>
+      </header>
+      <div id="history-list" class="history-list">
+        <!-- History items will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
